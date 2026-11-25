@@ -1,0 +1,8 @@
+{
+  "timezone": "",
+  "email_account": "",
+  "write_calendar": {"name": "", "id": ""},
+  "read_calendars": [],
+  "key_people": [],
+  "log_file": ""
+}

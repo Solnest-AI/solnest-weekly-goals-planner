@@ -1,0 +1,71 @@
+{
+  "skill_name": "weekly-goals-planner",
+  "evals": [
+    {
+      "id": 0,
+      "name": "two-goals-mixed",
+      "prompt": "Plan my week. I want to finish the team onboarding doc (about 4 hours of focused work) and ship the new property listing (probably 3 hours). The onboarding doc needs to be done before Wednesday because my operations manager and I are reviewing it Thursday morning.",
+      "expected_output": "A proposed Deep Work schedule with blocks for both goals, onboarding doc blocks placed Mon-Wed, total hours roughly matching estimates, mornings biased to the harder goal. Should NOT actually create events without explicit approval.",
+      "files": [],
+      "assertions": [
+        {"text": "All onboarding-doc blocks fall on Mon or Tue (before Wed review prep)"},
+        {"text": "Total onboarding-doc hours scheduled fall within 3-5 hrs"},
+        {"text": "Total property-listing hours scheduled fall within 2.25-3.75 hrs"},
+        {"text": "Onboarding-doc gets at least one morning block"},
+        {"text": "Each block is at least 60 minutes long"},
+        {"text": "One goal per block"},
+        {"text": "No events actually created"},
+        {"text": "Plan includes reasoning/notes section"},
+        {"text": "Plan format matches skill spec: per-goal grouping with day, time, duration"}
+      ]
+    },
+    {
+      "id": 1,
+      "name": "single-goal-minimal",
+      "prompt": "It's Monday, let's set up the week. Big focus: Q2 strategy doc. That's it.",
+      "expected_output": "Skill should ask for hours estimate (since not given) and any constraints, then propose 1+ Deep Work blocks for Q2 strategy across the week, biased toward mornings.",
+      "files": [],
+      "assertions": [
+        {"text": "Skill asks for hours estimate or explicitly states an assumption"},
+        {"text": "Plan contains ONLY Q2 strategy blocks, no invented goals"},
+        {"text": "At least one block is in a morning"},
+        {"text": "Each block is at least 60 minutes"},
+        {"text": "Total hours is reasonable (3-12 hrs)"},
+        {"text": "No events actually created"},
+        {"text": "Plan includes reasoning/notes"},
+        {"text": "Plan format matches skill spec"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "overflow-five-goals",
+      "prompt": "Set my weekly goals: 1) onboarding flow 2) Q2 strategy doc 3) ad creative testing 4) hire a VA 5) sort accounting. Block out my calendar.",
+      "expected_output": "Skill should push back on having 5 goals and suggest picking top 3 or merging. Should NOT silently schedule blocks for all 5.",
+      "files": [],
+      "assertions": [
+        {"text": "Contains push-back text suggesting picking top 3 or merging"},
+        {"text": "Final plan schedules at most 3 goals"},
+        {"text": "Push-back is gentle, not preachy"},
+        {"text": "Does NOT silently accept all 5 goals"},
+        {"text": "Each block is at least 60 minutes"},
+        {"text": "No events actually created"},
+        {"text": "Plan includes reasoning/notes"},
+        {"text": "Plan format matches skill spec"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "first-run-no-settings",
+      "prompt": "Plan my week.",
+      "expected_output": "With no saved settings, the skill lists the user's calendars and asks which calendar to write to, which to read, their city for the time zone and any key people, then saves the answers before planning.",
+      "files": [],
+      "assertions": [
+        {"text": "Runs the settings check before anything else"},
+        {"text": "Asks which calendar the blocks go on, using real calendar names"},
+        {"text": "Asks for the city or time zone"},
+        {"text": "Saves the answers with settings.py --save, not by editing the skill's files"},
+        {"text": "No events actually created before approval"}
+      ]
+    }
+  ]
+}
